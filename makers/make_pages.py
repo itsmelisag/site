@@ -39,6 +39,27 @@ MAKERS = {
                       "The base (with the puck light pocket) is in your files folder."],
         },
     },
+    "globe": {
+        "title": "Photo Globe Lamp - Globe Maker",
+        "sub": "Make the photo globe for your globe lamp (140 mm across). Sizes are locked, so it always clicks onto the base.",
+        "cfg": {
+            "tool": "globe", "stl": False, "product": "Photo Globe Lamp files", "preset": "bauble", "stem": "Photo globe", "lithoName": "Photo globe",
+            "photosTitle": "Your photos", "kinds": ["litho"],
+            "set": {"mode": "globe", "D": 140, "openD": 98, "ventD": 6, "collarH": 6, "rimBottom": 3, "rimTop": 2, "base": "snap", "topper": False,
+                    "photos": 2, "sameAll": False, "photoFit": "cover", "seamFade": True, "globeMap": "band",
+                    "tMin": 0.8, "tMax": 3.0, "detail": "standard", "relief": "outside", "bandView": "outside"},
+            "fields": [
+                {"k": "photos", "l": "Photos", "t": "sel", "o": [["1", "1 photo all the way round"], ["2", "2 photos (front and back)"]]},
+                {"k": "sameAll", "l": "Same photo on the front and back", "t": "chk"},
+                {"k": "photoFit", "l": "Photo fills its space", "t": "sel", "o": [["cover", "Fill the space (crops the edges)"], ["contain", "Show the whole photo"]]},
+                {"k": "seamFade", "l": "Fade the joins (no line where photos meet)", "t": "chk"},
+                {"k": "lightTone", "l": "Preview light", "t": "sel", "o": [["cool", "Cool white"], ["warm", "Warm white"]], "h": "Only changes the preview."},
+            ],
+            "notes": ["Globe: 140 mm across with a 98 mm opening at the bottom. Prints standing on its collar, opening down, no supports.",
+                      "Seam: set it to Back in your slicer.",
+                      "The snap-on puck light base is in your files folder. The globe clicks onto it."],
+        },
+    }
 }
 
 TPL = """<!DOCTYPE html>
@@ -49,6 +70,7 @@ TPL = """<!DOCTYPE html>
 <title>{title} | It's Me Lisa G</title>
 <link rel="stylesheet" href="../builder/style.css">
 <link rel="icon" href="data:,">
+<link rel="stylesheet" href="/brand.css">
 <script type="importmap">
 {{ "imports": {{ "three": "../builder/vendor/three.module.js", "three/addons/": "../builder/vendor/" }} }}
 </script>

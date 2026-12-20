@@ -1,0 +1,30 @@
+/* It's Me Lisa G brand (from itsmelisag.co.uk): pastel pink buttons with black text, hot pink, lilac, Baloo 2 + Nunito Sans */
+@import url("https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito+Sans:wght@400;600;700&display=swap");
+:root{--lg-pink:#FDABF2;--lg-hot:#FF6EFE;--lg-hotdark:#C000BF;--lg-lilac:#F7EBFF;--lg-purple:#DAAFF1;--lg-pale:#FFC5F6;--lg-ink:#000;--lg-line:#EAD6FB}
+body{font-family:"Nunito Sans",system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--lg-ink)}
+h1,h2,h3,.lk-in h2{font-family:"Baloo 2","Nunito Sans",sans-serif;letter-spacing:.2px}
+/* home + angel pages */
+.wrap .brand{color:var(--lg-hotdark)}
+.wrap .card,.ahm .card{background:var(--lg-lilac)!important;border-color:var(--lg-line)!important}
+.wrap .card.soon{background:#fff!important}
+.tag{background:#fff!important;color:#000!important;border-color:var(--lg-hot)!important}
+.tag.soon{border-color:var(--lg-line)!important;color:#555!important}
+.btn,.dl{background:var(--lg-pink)!important;color:#000!important;border:none}
+.btn:hover,.dl:hover{background:var(--lg-hot)!important}
+.btn.off{background:#eee!important;color:#888!important}
+.btn.alt{background:#fff!important;color:#000!important;border:2px solid var(--lg-hot)!important}
+.how{border-color:var(--lg-line)!important;background:#fff}
+footer a,.home,.homelink{color:var(--lg-hotdark)!important}
+.ahm{--pink:#FF6EFE;--pinkd:#FDABF2;--soft:#F7EBFF;--line:#EAD6FB}
+.ahm .shape button.on,.ahm .view button.on{background:var(--lg-pale)!important;border-color:var(--lg-hot)!important}
+.ahm input[type=range]{accent-color:var(--lg-hot)!important}
+.unlock{border-color:var(--lg-hot)!important}
+/* maker pages (builder) */
+body:has(.layout){--paper:#fff;--paper2:#F7EBFF;--line:#EAD6FB;--mute:#555;--amber:#FDABF2;--amber2:#C000BF;--ink:#000}
+.top{background:linear-gradient(180deg,#fff,#F7EBFF)!important}
+.logo{background:radial-gradient(circle at 50% 40%,#fff 0,#FFC5F6 35%,#FF6EFE 75%,#C000BF 100%)!important;box-shadow:0 0 18px #FF6EFE66!important}
+.primary{background:var(--lg-pink)!important;color:#000!important;box-shadow:0 2px 0 #E58BD8!important}
+.primary:hover{background:var(--lg-hot)!important}
+.sec summary .n{background:var(--lg-pink)!important;color:#000!important}
+.lk-in .go{background:var(--lg-pink)!important;color:#000!important}
+.sub2{color:var(--lg-hotdark)!important}

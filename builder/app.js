@@ -1880,7 +1880,7 @@ async function makerDownload(btn) {
     const objs = keep.map((o, i) => ({ name: nm(o), parts: printParts(o), offset: offs[i], kind: o.kind }));
     const mf = await E.make3MF(objs, stem, false);
     const files = [{ name: stem + ".3mf", data: mf }];
-    for (const o of keep) files.push({ name: `${stem} - ${nm(o)}.stl`, data: E.stlBinary(printParts(o), nm(o)) });
+    if (MK.stl !== false) for (const o of keep) files.push({ name: `${stem} - ${nm(o)}.stl`, data: E.stlBinary(printParts(o), nm(o)) });
     const notes = [stem, `Made at thelisag.co.uk (Lisa G Lithophane Builder v${VERSION}), ${new Date().toLocaleString("en-GB")}`, "",
       "Open the .3mf in Bambu Studio, Orca or PrusaSlicer, or use the STL files in any slicer.",
       `White PLA. 0.16 mm layers, first layer 0.2 mm. 7 wall loops, 15% infill. ${P.mode === "box" || P.mode === "flat" ? "Classic" : "Arachne"} wall generator, line width 0.45 mm. Seam at the back, ironing off.`,
@@ -1890,7 +1890,7 @@ async function makerDownload(btn) {
     files.push({ name: stem + " - how to print.txt", data: new TextEncoder().encode(notes) });
     const z = await E.zip(files);
     download(stem + ".zip", z, "application/zip");
-    toast("Downloaded: " + stem + ".zip (3MF + STL files + printing notes).");
+    toast("Downloaded: " + stem + ".zip (" + (MK.stl !== false ? "3MF + STL files" : "3MF") + " + printing notes).");
   } catch (e) { console.error(e); toast("Your files didn't download: " + (e.message || e), true); }
   busy(false);
   btn.disabled = false;
