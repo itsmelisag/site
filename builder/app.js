@@ -1857,7 +1857,7 @@ function makerStats(model) {
   const others0 = model.objects.filter((o) => !makerKeep(o)).map((o) => o.name.toLowerCase()); const others = others0.length > 1 ? [others0.slice(0, -1).join(", ") + " and " + others0[others0.length - 1]] : others0; others.length = others0.length ? Math.max(1, others.length) : 0; const plural = others0.length > 1;
   $("#statCard").innerHTML = `<h3>Your download</h3><ul>${rows}</ul><p class="muted" style="color:#c9b6a3">About ${grams.toFixed(0)} g of white PLA in total.${others0.length ? " The " + others[0] + " shown in the preview " + (plural ? "are" : "is") + " in your files folder, so " + (plural ? "they aren't" : "it isn't") + " in this download." : ""}</p>`;
   const up = keep.some((o) => o.upright);
-  $("#bedCard").innerHTML = `<h3>Printing</h3><p style="margin:0">White PLA, 0.16 mm layers, 7 wall loops, 15% infill, Arachne walls, ironing off.${up ? " Print the panels <b>standing up</b> exactly as they open, no supports." : " Print exactly as it opens, no supports."}</p><p class="muted" style="color:#c9b6a3;margin:6px 0 0">Every piece fits a 180 mm bed (A1 mini, Bambu, Prusa, Creality).</p>`;
+  $("#bedCard").innerHTML = `<h3>Printing</h3><p style="margin:0">White PLA, 0.16 mm layers, 7 wall loops, 15% infill, ${P.mode === "box" || P.mode === "flat" ? "Classic" : "Arachne"} wall generator, ironing off.${up ? " Print the panels <b>standing up</b> exactly as they open, no supports." : " Print exactly as it opens, no supports."}</p><p class="muted" style="color:#c9b6a3;margin:6px 0 0">Every piece fits a 180 mm bed (A1 mini, Bambu, Prusa, Creality).</p>`;
 }
 async function makerDownload(btn) {
   if (!window.LISAG_UNLOCKED) { if (window.LISAG_SHOW_UNLOCK) window.LISAG_SHOW_UNLOCK(); return; }
@@ -1883,7 +1883,7 @@ async function makerDownload(btn) {
     for (const o of keep) files.push({ name: `${stem} - ${nm(o)}.stl`, data: E.stlBinary(printParts(o), nm(o)) });
     const notes = [stem, `Made at thelisag.co.uk (Lisa G Lithophane Builder v${VERSION}), ${new Date().toLocaleString("en-GB")}`, "",
       "Open the .3mf in Bambu Studio, Orca or PrusaSlicer, or use the STL files in any slicer.",
-      "White PLA. 0.16 mm layers, first layer 0.2 mm. 7 wall loops, 15% infill. Arachne wall generator, line width 0.45 mm. Seam at the back, ironing off.",
+      `White PLA. 0.16 mm layers, first layer 0.2 mm. 7 wall loops, 15% infill. ${P.mode === "box" || P.mode === "flat" ? "Classic" : "Arachne"} wall generator, line width 0.45 mm. Seam at the back, ironing off.`,
       keep.some((o) => o.upright) ? "Panels print STANDING UP exactly as they open. No supports. Outer brim 10 mm (15 mm on bed-slingers)." : "Print exactly as it opens. No supports.",
       "The bumpy picture side faces OUT. It's already the right way round, so don't mirror it.",
       ...(MK.notes || []), "", "For your own use. Please don't share the files or your unlock code. It's Me Lisa G, itsmelisag.co.uk"].join("\r\n");
