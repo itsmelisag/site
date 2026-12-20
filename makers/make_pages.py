@@ -21,10 +21,10 @@ MAKERS = {
         },
     },
     "cylinder": {
-        "title": "Round Photo Lamp - Shade Maker",
-        "sub": "Make the photo shade for your round lamp (90 mm across, 120 mm tall). Sizes are locked, so it always fits the base.",
+        "title": "Cylinder Photo Lamp - Shade Maker",
+        "sub": "Make the photo shade for your cylinder lamp (90 mm across, 120 mm tall). Sizes are locked, so it always fits the base.",
         "cfg": {
-            "tool": "cylinder", "product": "Round Photo Lamp files", "preset": "cyl", "stem": "Round photo lamp shade", "lithoName": "Photo shade",
+            "tool": "cylinder", "product": "Cylinder Photo Lamp files", "preset": "cyl", "stem": "Cylinder photo lamp shade", "lithoName": "Photo shade",
             "photosTitle": "Your photos", "kinds": ["litho", "lid"],
             "set": {"D": 90, "H": 120, "photos": 2, "base": "lamp", "lid": "open", "baseFit": 0.2, "seamFade": True,
                     "tMin": 0.8, "tMax": 3.0, "detail": "standard", "relief": "outside", "bandView": "outside"},
