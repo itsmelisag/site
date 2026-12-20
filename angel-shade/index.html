@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Angel Wings Lamp - Photo Shade Maker | It's Me Lisa G</title>
+<script src="/unlock-config.js"></script>
+<style>
+body{margin:0;background:#fff;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#3a2f33}
+.ahm{--pink:#e7a6b8;--pinkd:#c97891;--soft:#faf5f6;--line:#ecdfe3;max-width:1000px;margin:0 auto;padding:16px 12px 40px}
+.ahm *{box-sizing:border-box}
+h1{font-size:1.6rem;margin:6px 0 4px;text-align:center}
+.sub{text-align:center;margin:0 0 18px;opacity:.8}
+.steps{display:grid;grid-template-columns:360px 1fr;gap:18px}
+@media(max-width:800px){.steps{grid-template-columns:1fr}}
+.card{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:14px}
+.card h3{margin:0 0 10px;font-size:1.05rem}
+.shape{display:flex;gap:10px}
+.shape button{flex:1;padding:12px 8px;border-radius:12px;border:2px solid var(--line);background:#fff;cursor:pointer;font:inherit;font-weight:600;color:inherit}
+.shape button.on{border-color:var(--pinkd);background:#fff0f4}
+.shape small{display:block;font-weight:400;opacity:.7;margin-top:2px}
+.upl{display:block;margin-top:14px;padding:14px;border:2px dashed var(--pink);border-radius:12px;text-align:center;cursor:pointer;background:#fff}
+.upl input{display:none}
+.row{display:flex;align-items:center;gap:10px;margin:8px 0}
+.row label{width:92px;font-size:.92rem}
+.row input[type=range]{flex:1;accent-color:var(--pinkd)}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.btns button{padding:9px 14px;border-radius:10px;border:1px solid var(--line);background:#fff;cursor:pointer;font:inherit;color:inherit}
+.dl{display:block;width:100%;margin-top:14px;padding:14px;border-radius:10px;background:var(--pinkd);color:#fff;border:none;font:inherit;font-weight:700;font-size:1.05rem;cursor:pointer}
+.dl:disabled{opacity:.5;cursor:default}
+.view{display:flex;gap:8px;margin-bottom:8px}
+.view button{flex:1;padding:8px;border-radius:10px;border:2px solid var(--line);background:#fff;cursor:pointer;font:inherit;color:inherit}
+.view button.on{border-color:var(--pinkd);background:#fff0f4}
+.stage{background:#2b2326;border-radius:12px;overflow:hidden;touch-action:none;user-select:none}
+canvas{display:block;width:100%;height:auto}
+.hint{font-size:.85rem;opacity:.75;margin:6px 0 0}
+.msg{font-size:.95rem;margin-top:10px;min-height:1.2em;font-weight:600}
+.tips{margin-top:18px}.tips ul{margin:6px 0 0 18px;padding:0}.tips li{margin:4px 0}
+.unlock{background:#fff;border:2px solid var(--pink);border-radius:12px;padding:12px;margin-bottom:16px}
+.unlock input{flex:1;padding:9px 10px;border:1px solid var(--line);border-radius:8px;font:inherit;min-width:0}
+.unlocked{background:#eef8f0;border:1px solid #bfe3c7;border-radius:10px;padding:8px 12px;margin-bottom:14px;font-size:.92rem}
+.home{display:inline-block;margin-bottom:6px;color:var(--pinkd);text-decoration:none;font-size:.9rem}
+.foot{text-align:center;font-size:.8rem;opacity:.6;margin-top:20px}
+</style></head><body>
+<div class="ahm">
+<a class="home" href="/">&larr; It's Me Lisa G maker tools</a>
+<h1>Angel Wings Lamp - Photo Shade Maker</h1>
+<p class="sub">Make the photo shade for your angel wings lamp. Sizes are locked, so it always fits the lamp. Your photo never leaves your device.</p>
+<div class="steps">
+<div class="card">
+<div class="unlock" id="ahmLock">
+<h3>Unlock your shade maker</h3>
+<p class="hint" style="margin:0 0 8px">Bought the Angel Wings Lamp files? Your order confirmation email has your unlock code.</p>
+<div class="row"><label for="ahmOrder">Order number</label><input id="ahmOrder" inputmode="text" placeholder="e.g. 1234" autocomplete="off"></div>
+<div class="row"><label for="ahmCode">Unlock code</label><input id="ahmCode" placeholder="8 letters and numbers" autocomplete="off"></div>
+<button class="dl" id="ahmUnlock" style="margin-top:6px">Unlock</button>
+<div class="msg" id="ahmLockMsg"></div>
+<p class="hint">Etsy order? Put E before your Etsy order number and use the code in your download PDF.</p>
+</div>
+<div class="unlocked" id="ahmOk" hidden>Unlocked for order <b id="ahmOkOrder"></b>. <a href="#" id="ahmRelock">Not you?</a></div>
+<h3>1. Pick your shade</h3>
+<div class="shape">
+<button data-s="curved" class="on">Curved<small>80 mm tall, straight top</small></button>
+<button data-s="heart">Heart<small>top rises into a heart, up to 102.5 mm</small></button>
+</div>
+<label class="upl"><input type="file" accept="image/*" id="ahmFile"><b>2. Choose your photo</b><br><span style="font-size:.88rem;opacity:.75">Clear, bright photos with faces filling most of the picture work best</span></label>
+<h3 style="margin-top:16px">3. Position and adjust</h3>
+<div class="row"><label>Zoom</label><input type="range" id="ahmZoom" min="1" max="4" step="0.01" value="1"></div>
+<div class="row"><label>Brightness</label><input type="range" id="ahmBright" min="-0.4" max="0.4" step="0.01" value="0"></div>
+<div class="row"><label>Contrast</label><input type="range" id="ahmCon" min="0.5" max="2" step="0.01" value="1"></div>
+<div class="btns"><button id="ahmRot">Rotate</button><button id="ahmFlip">Mirror</button><button id="ahmReset">Reset</button></div>
+<p class="hint">Drag the photo to move it. Pinch, scroll or use Zoom to resize. Keep faces near the FRONT mark.</p>
+<button class="dl" id="ahmDl" disabled>4. Download my shade STL</button>
+<div class="msg" id="ahmMsg"></div>
+</div>
+<div class="card">
+<div class="view"><button data-v="photo" class="on">Photo</button><button data-v="lit">Lit-up preview</button></div>
+<div class="stage"><canvas id="ahmCv"></canvas></div>
+<p class="hint">Shown opened out flat. It prints as a C shape that wraps round the light. The middle (FRONT) faces forward, the two ends sit either side, and the open back faces the wings. The pale edges are solid frame.</p>
+</div>
+</div>
+<div class="card tips"><h3>Printing your shade</h3><ul>
+<li>White PLA. Print it standing up exactly as the file opens, no supports</li>
+<li>0.16 mm layers, first layer 0.2 mm</li>
+<li>7 wall loops, 15% infill, Arachne wall generator, line width 0.45 mm</li>
+<li>Seam at the back, ironing off</li>
+<li>Outer brim 10 mm (15 mm on bed-slinger printers)</li>
+<li>The top edge slopes in at 45 degrees on purpose, so it prints cleanly standing up with no stringy overhang</li>
+<li>The bumpy picture side is on the outside. Don't mirror it: it's already the right way round</li>
+<li>Darker parts of the photo print thicker. It comes to life when the light is on</li>
+</ul></div>
+<p class="foot">Angel Wings Lamp &copy; It's Me Lisa G. For buyers of the Angel Wings Lamp files only. Please do not share your code.</p>
+</div>
+<script>
+// Angel Wings Lamp C-shade geometry. Shared by the page and the node test.
+var SPEC = { R:41.5, span:230, H:80, lobe:22.5, tMin:0.8, tMax:3.0, rimT:3.5, bot:6, top:2, side:3, res:0.3 };
+function geom(shape){
+  var S=SPEC, L=S.span*Math.PI/180*S.R, nu=Math.round(L/S.res)+1, Hmax=shape==="heart"?S.H+S.lobe:S.H;
+  var nv=Math.round(Hmax/S.res)+1, th0=(90+(360-S.span)/2)*Math.PI/180, du=L/(nu-1);
+  var Htop=new Float32Array(nu), th=new Float32Array(nu), i;
+  for(i=0;i<nu;i++){ var u=i*du; th[i]=th0+u/S.R; var phi=th[i]-1.5*Math.PI;
+    if(shape==="heart" && Math.abs(phi)<=Math.PI/2){ var X=45*Math.sin(phi), d=Math.abs(X)-S.lobe; Htop[i]=S.H+Math.sqrt(Math.max(0,S.lobe*S.lobe-d*d)); }
+    else Htop[i]=S.H; }
+  return {L:L,nu:nu,nv:nv,du:du,Hmax:Hmax,Htop:Htop,th:th};
+}
+// lumAt(u_mm, z_mm) -> 0..1 brightness of the photo at that spot (1 = white = thin)
+function thickness(G, lumAt){
+  var S=SPEC, T=new Float32Array(G.nu*G.nv), i,j;
+  for(j=0;j<G.nv;j++) for(i=0;i<G.nu;i++){
+    var u=i*G.du, z=j/(G.nv-1)*G.Htop[i], k=j*G.nu+i;
+    var inPhoto = u>=S.side && u<=G.L-S.side && z>=S.bot && z<=G.Htop[i]-S.top;
+    T[k] = inPhoto ? S.tMax - lumAt(u,z)*(S.tMax-S.tMin) : S.rimT;
+    if(inPhoto){ var dTop=(G.Htop[i]-S.top)-z; if(dTop<S.rimT) T[k]=Math.max(T[k], S.rimT-Math.max(0,dTop)); }  // 45 deg slope under the top border
+  }
+  return T;
+}
+// binary STL, watertight: smooth inside at R, relief outside, bottom, top, two ends
+function buildSTL(G, T){
+  var S=SPEC, nu=G.nu, nv=G.nv, N=nu*nv;
+  var V=new Float32Array(N*2*3), i,j,k;
+  for(j=0;j<nv;j++) for(i=0;i<nu;i++){ k=j*nu+i; var z=j/(nv-1)*G.Htop[i], c=Math.cos(G.th[i]), s=Math.sin(G.th[i]);
+    var r=S.R+T[k]; V[k*3]=r*c; V[k*3+1]=r*s; V[k*3+2]=z;                       // outer relief (bumpy side outside)
+    V[(N+k)*3]=S.R*c; V[(N+k)*3+1]=S.R*s; V[(N+k)*3+2]=z; }                   // inner smooth
+  var nq=(nu-1)*(nv-1), ntri=nq*4 + (nu-1)*4 + (nv-1)*4, F=new Uint32Array(ntri*3), f=0;
+  function t(a,b,c){ F[f++]=a; F[f++]=b; F[f++]=c; }
+  for(j=0;j<nv-1;j++) for(i=0;i<nu-1;i++){ var a=j*nu+i,b=a+1,c=a+nu+1,d=a+nu;
+    t(a,b,c); t(a,c,d);                     // outer: normals point outward
+    t(N+a,N+c,N+b); t(N+a,N+d,N+c); }       // inner: normals point inward (to the axis)
+  for(i=0;i<nu-1;i++){ var a0=i, b0=i+1; t(a0,N+a0,N+b0); t(a0,N+b0,b0);           // bottom
+    var at=(nv-1)*nu+i, bt=at+1; t(at,bt,N+bt); t(at,N+bt,N+at); }                    // top
+  for(j=0;j<nv-1;j++){ var s0=j*nu, s1=s0+nu; t(s0,s1,N+s1); t(s0,N+s1,N+s0);        // start end
+    var e0=j*nu+nu-1, e1=e0+nu; t(e0,N+e0,N+e1); t(e0,N+e1,e1); }                     // far end
+  var nt=f/3, buf=new ArrayBuffer(84+nt*50), dv=new DataView(buf), o=84;
+  var head="Angel Wings Lamp C photo shade - It's Me Lisa G"; for(i=0;i<head.length;i++) dv.setUint8(i,head.charCodeAt(i));
+  dv.setUint32(80,nt,true);
+  for(i=0;i<nt;i++){ var p=F[3*i]*3,q=F[3*i+1]*3,r2=F[3*i+2]*3;
+    var ux=V[q]-V[p],uy=V[q+1]-V[p+1],uz=V[q+2]-V[p+2],vx=V[r2]-V[p],vy=V[r2+1]-V[p+1],vz=V[r2+2]-V[p+2];
+    var nx=uy*vz-uz*vy,ny=uz*vx-ux*vz,nz=ux*vy-uy*vx,nl=Math.hypot(nx,ny,nz)||1;
+    dv.setFloat32(o,nx/nl,true);dv.setFloat32(o+4,ny/nl,true);dv.setFloat32(o+8,nz/nl,true);o+=12;
+    [p,q,r2].forEach(function(x){dv.setFloat32(o,V[x],true);dv.setFloat32(o+4,V[x+1],true);dv.setFloat32(o+8,V[x+2],true);o+=12;});
+    dv.setUint16(o,0,true);o+=2; }
+  return {buf:buf,tris:nt};
+}
+
+
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id);};
+var cv=$("ahmCv"),ctx=cv.getContext("2d");
+var st={shape:"curved",view:"photo",img:null,zoom:1,ox:0,oy:0,rot:0,flip:false,bright:0,con:1};
+var G=geom("curved");
+var SC=5; // px per mm
+function area(){return {w:G.L-2*SPEC.side,h:G.Hmax-SPEC.bot-SPEC.top};}
+function drawPhoto(g,w,h){
+  g.fillStyle="#fff";g.fillRect(0,0,w,h);
+  if(!st.img){g.fillStyle="#cfc4c8";g.font=Math.round(h/8)+"px sans-serif";g.textAlign="center";g.textBaseline="middle";g.fillText("Your photo here",w/2,h/2);return;}
+  var iw=st.img.width,ih=st.img.height,r=st.rot%2===1,bw=r?ih:iw,bh=r?iw:ih,s=Math.max(w/bw,h/bh)*st.zoom;
+  g.save();g.translate(w/2+st.ox*w,h/2+st.oy*h);g.rotate(st.rot*Math.PI/2);g.scale(st.flip?-s:s,s);g.drawImage(st.img,-iw/2,-ih/2);g.restore();
+}
+function lum(d,k){var L=(0.299*d[k]+0.587*d[k+1]+0.114*d[k+2])/255;L=(L-0.5)*st.con+0.5+st.bright;return L<0?0:L>1?1:L;}
+function outline(W,H){ // top edge path in canvas px
+  ctx.beginPath();ctx.moveTo(0,H);
+  for(var i=0;i<G.nu;i+=2){ctx.lineTo(i*G.du*SC,H-G.Htop[i]*SC);}
+  ctx.lineTo((G.nu-1)*G.du*SC,H-G.Htop[G.nu-1]*SC);ctx.lineTo(W,H);ctx.closePath();
+}
+function draw(){
+  var W=Math.round(G.L*SC),H=Math.round(G.Hmax*SC);
+  if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;}
+  ctx.fillStyle="#2b2326";ctx.fillRect(0,0,W,H);
+  var a=area(),aw=Math.round(a.w*SC),ah=Math.round(a.h*SC),oc=document.createElement("canvas");oc.width=aw;oc.height=ah;
+  var g=oc.getContext("2d");drawPhoto(g,aw,ah);
+  var lit=st.view==="lit";
+  if(lit){var im=g.getImageData(0,0,aw,ah),d=im.data,e0=Math.exp(-1.25*SPEC.tMin),e1=Math.exp(-1.25*SPEC.tMax);
+    for(var k=0;k<d.length;k+=4){var t=SPEC.tMax-lum(d,k)*(SPEC.tMax-SPEC.tMin),b=(Math.exp(-1.25*t)-e1)/(e0-e1);b=0.06+0.94*b;d[k]=255*b;d[k+1]=205*b;d[k+2]=140*b;}
+    g.putImageData(im,0,0);}
+  var frame=lit?"#3a2a1c":"#efe9e4";
+  ctx.save();outline(W,H);ctx.clip();
+  ctx.fillStyle=frame;ctx.fillRect(0,0,W,H);
+  ctx.drawImage(oc,SPEC.side*SC,H-(SPEC.bot+a.h)*SC);
+  ctx.fillStyle=frame;ctx.fillRect(0,0,SPEC.side*SC,H);ctx.fillRect(W-SPEC.side*SC,0,SPEC.side*SC,H);ctx.fillRect(0,H-SPEC.bot*SC,W,SPEC.bot*SC);
+  ctx.restore();
+  ctx.save();outline(W,H);ctx.lineWidth=SPEC.top*2*SC;ctx.strokeStyle=frame;ctx.stroke();ctx.restore();
+  ctx.fillStyle=lit?"#ffd9a0":"#c97891";ctx.font="bold "+Math.round(4*SC)+"px sans-serif";ctx.textAlign="center";
+  ctx.fillText("FRONT",W/2,H-1.6*SC);
+  ctx.strokeStyle="rgba(201,120,145,.7)";ctx.setLineDash([6,6]);ctx.beginPath();ctx.moveTo(W/2,H-6*SC);ctx.lineTo(W/2,H-G.Hmax*SC);ctx.stroke();ctx.setLineDash([]);
+}
+function lumSampler(){
+  var a=area(),r=SPEC.res,pw=Math.round(a.w/r)+1,ph=Math.round(a.h/r)+1,oc=document.createElement("canvas");oc.width=pw;oc.height=ph;
+  var g=oc.getContext("2d");drawPhoto(g,pw,ph);var px=g.getImageData(0,0,pw,ph).data;
+  return function(u,z){var i=Math.round((u-SPEC.side)/a.w*(pw-1)),j=Math.round((1-(z-SPEC.bot)/a.h)*(ph-1));
+    if(i<0||j<0||i>=pw||j>=ph)return 1;return lum(px,(j*pw+i)*4);};
+}
+function setMsg(t){$("ahmMsg").textContent=t||"";}
+document.querySelectorAll(".shape button").forEach(function(b){b.onclick=function(){
+  document.querySelectorAll(".shape button").forEach(function(x){x.classList.toggle("on",x===b);});
+  st.shape=b.getAttribute("data-s");G=geom(st.shape);draw();setMsg("");};});
+document.querySelectorAll(".view button").forEach(function(b){b.onclick=function(){
+  document.querySelectorAll(".view button").forEach(function(x){x.classList.toggle("on",x===b);});st.view=b.getAttribute("data-v");draw();};});
+$("ahmFile").onchange=function(e){var f=e.target.files&&e.target.files[0];if(!f)return;var rd=new FileReader();
+  rd.onload=function(){var im=new Image();im.onload=function(){st.img=im;st.zoom=1;st.ox=st.oy=0;st.rot=0;st.flip=false;$("ahmZoom").value=1;$("ahmDl").disabled=!unlocked;draw();setMsg(unlocked?"":"Photo looks good? Unlock above to download your shade.");};im.src=rd.result;};rd.readAsDataURL(f);};
+$("ahmZoom").oninput=function(){st.zoom=+this.value;draw();};
+$("ahmBright").oninput=function(){st.bright=+this.value;draw();};
+$("ahmCon").oninput=function(){st.con=+this.value;draw();};
+$("ahmRot").onclick=function(){st.rot=(st.rot+1)%4;draw();};
+$("ahmFlip").onclick=function(){st.flip=!st.flip;draw();};
+$("ahmReset").onclick=function(){st.zoom=1;st.ox=st.oy=0;st.rot=0;st.flip=false;st.bright=0;st.con=1;$("ahmZoom").value=1;$("ahmBright").value=0;$("ahmCon").value=1;draw();};
+var ptrs={},pinch0=null;
+cv.addEventListener("pointerdown",function(e){cv.setPointerCapture(e.pointerId);ptrs[e.pointerId]=[e.clientX,e.clientY];});
+cv.addEventListener("pointermove",function(e){if(!ptrs[e.pointerId])return;var prev=ptrs[e.pointerId];ptrs[e.pointerId]=[e.clientX,e.clientY];var ids=Object.keys(ptrs),rect=cv.getBoundingClientRect(),a=area();
+  if(ids.length===1){var sx=rect.width*a.w/G.L,sy=rect.height*a.h/G.Hmax;st.ox+=(e.clientX-prev[0])/sx;st.oy+=(e.clientY-prev[1])/sy;draw();}
+  else if(ids.length===2){var p=ptrs[ids[0]],q=ptrs[ids[1]],dd=Math.hypot(p[0]-q[0],p[1]-q[1]);if(pinch0){st.zoom=Math.max(1,Math.min(4,st.zoom*dd/pinch0));$("ahmZoom").value=st.zoom;draw();}pinch0=dd;}});
+function up(e){delete ptrs[e.pointerId];pinch0=null;}
+cv.addEventListener("pointerup",up);cv.addEventListener("pointercancel",up);
+cv.addEventListener("wheel",function(e){e.preventDefault();st.zoom=Math.max(1,Math.min(4,st.zoom*(e.deltaY<0?1.06:1/1.06)));$("ahmZoom").value=st.zoom;draw();},{passive:false});
+$("ahmDl").onclick=function(){if(!st.img||!unlocked)return;var btn=this;btn.disabled=true;setMsg("Making your shade... this takes a few seconds");
+  setTimeout(function(){try{var T=thickness(G,lumSampler()),out=buildSTL(G,T);
+    var blob=new Blob([out.buf],{type:"model/stl"}),url=URL.createObjectURL(blob),a=document.createElement("a");
+    a.href=url;a.download=st.shape==="heart"?"Angel lamp HEART photo shade.stl":"Angel lamp CURVED photo shade.stl";
+    document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url);},5000);
+    setMsg("Done! Your "+(st.shape==="heart"?"heart":"curved")+" shade STL has downloaded. Check your Downloads folder.");
+  }catch(err){setMsg("Sorry, something went wrong. Please try a smaller photo or another browser.");}btn.disabled=false;},40);};
+// ---- unlock (order number + code, checked by Lisa's unlock service) ----
+var unlocked=false, KEY="lisag-angel-unlock";
+function setUnlocked(order){unlocked=!!order;$("ahmLock").hidden=unlocked;$("ahmOk").hidden=!unlocked;$("ahmOkOrder").textContent=order||"";
+  $("ahmDl").disabled=!(unlocked&&st.img);}
+try{var saved=JSON.parse(localStorage.getItem(KEY)||"null");if(saved&&saved.order)setUnlocked(saved.order);}catch(e){}
+$("ahmRelock").onclick=function(e){e.preventDefault();try{localStorage.removeItem(KEY);}catch(x){}setUnlocked("");};
+$("ahmUnlock").onclick=function(){
+  var order=$("ahmOrder").value.replace(/[^0-9A-Za-z]/g,"").toUpperCase(), code=$("ahmCode").value.replace(/[^0-9A-Za-z]/g,"").toUpperCase();
+  var lm=$("ahmLockMsg");
+  if(!order){lm.textContent="Please add your order number.";return;}
+  if(code.length<6){lm.textContent="Please add the unlock code from your order email.";return;}
+  var url=window.LISAG_UNLOCK_URL;
+  if(!url){lm.textContent="Unlocking isn't switched on yet. Please try again soon.";return;}
+  var btn=this;btn.disabled=true;lm.textContent="Checking...";
+  fetch(url+"?tool=angel&order="+encodeURIComponent(order)+"&code="+encodeURIComponent(code)).then(function(r){return r.json();})
+  .then(function(j){btn.disabled=false;
+    if(j&&j.ok){try{localStorage.setItem(KEY,JSON.stringify({order:order}));}catch(e){}lm.textContent="";setUnlocked(order);}
+    else lm.textContent=(j&&j.error)||"That code doesn't match that order number. Check both and try again.";})
+  .catch(function(){btn.disabled=false;lm.textContent="Couldn't reach the unlock service. Check your internet and try again.";});
+};
+window.__ahm={st:st,draw:draw};
+draw();
+})();
+</script></body></html>
