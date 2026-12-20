@@ -52,7 +52,7 @@ canvas{display:block;width:100%;height:auto}
 <div class="row"><label for="ahmCode">Unlock code</label><input id="ahmCode" placeholder="8 letters and numbers" autocomplete="off"></div>
 <button class="dl" id="ahmUnlock" style="margin-top:6px">Unlock</button>
 <div class="msg" id="ahmLockMsg"></div>
-<p class="hint">Etsy order? Put E before your Etsy order number and use the code in your download PDF.</p>
+<p class="hint">Etsy order? Put E before your Etsy order number and use the code in your download PDF. Bought the bundle? Your bundle code works here too.</p>
 </div>
 <div class="unlocked" id="ahmOk" hidden>Unlocked for order <b id="ahmOkOrder"></b>. <a href="#" id="ahmRelock">Not you?</a></div>
 <h3>1. Pick your shade</h3>
@@ -220,8 +220,8 @@ $("ahmDl").onclick=function(){if(!st.img||!unlocked)return;var btn=this;btn.disa
 var unlocked=false, KEY="lisag-angel-unlock";
 function setUnlocked(order){unlocked=!!order;$("ahmLock").hidden=unlocked;$("ahmOk").hidden=!unlocked;$("ahmOkOrder").textContent=order||"";
   $("ahmDl").disabled=!(unlocked&&st.img);}
-try{var saved=JSON.parse(localStorage.getItem(KEY)||"null");if(saved&&saved.order)setUnlocked(saved.order);}catch(e){}
-$("ahmRelock").onclick=function(e){e.preventDefault();try{localStorage.removeItem(KEY);}catch(x){}setUnlocked("");};
+try{var saved=JSON.parse(localStorage.getItem(KEY)||"null")||JSON.parse(localStorage.getItem("lisag-unlock-bundle")||"null");if(saved&&saved.order)setUnlocked(saved.order);}catch(e){}
+$("ahmRelock").onclick=function(e){e.preventDefault();try{localStorage.removeItem(KEY);localStorage.removeItem("lisag-unlock-bundle");}catch(x){}setUnlocked("");};
 $("ahmUnlock").onclick=function(){
   var order=$("ahmOrder").value.replace(/[^0-9A-Za-z]/g,"").toUpperCase(), code=$("ahmCode").value.replace(/[^0-9A-Za-z]/g,"").toUpperCase();
   var lm=$("ahmLockMsg");
@@ -232,7 +232,7 @@ $("ahmUnlock").onclick=function(){
   var btn=this;btn.disabled=true;lm.textContent="Checking...";
   fetch(url+"?tool=angel&order="+encodeURIComponent(order)+"&code="+encodeURIComponent(code)).then(function(r){return r.json();})
   .then(function(j){btn.disabled=false;
-    if(j&&j.ok){try{localStorage.setItem(KEY,JSON.stringify({order:order}));}catch(e){}lm.textContent="";setUnlocked(order);}
+    if(j&&j.ok){try{localStorage.setItem(j.bundle?"lisag-unlock-bundle":KEY,JSON.stringify({order:order}));}catch(e){}lm.textContent="";setUnlocked(order);}
     else lm.textContent=(j&&j.error)||"That code doesn't match that order number. Check both and try again.";})
   .catch(function(){btn.disabled=false;lm.textContent="Couldn't reach the unlock service. Check your internet and try again.";});
 };
